@@ -1,0 +1,15 @@
+/target/
+# IntelliJ project files are already excluded in .idea/.gitignore but keep common ignores
+/.idea/
+*.iml
+
+# Maven
+/logs/
+/.mvn/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
