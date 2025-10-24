@@ -1,31 +1,36 @@
 package services;
 
 import entities.Livreur;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import repositories.LivreurRepository;
 
 import java.util.List;
 
-@Service
 public class LivreurServiceImpl implements LivreurService {
 
-    @Autowired
     private LivreurRepository livreurRepository;
 
+    // Setter for XML autowire byName
+    public void setLivreurRepository(LivreurRepository livreurRepository) {
+        this.livreurRepository = livreurRepository;
+    }
+
+    @Override
     public void save(Livreur livreur) {
         livreurRepository.save(livreur);
     }
 
+    @Override
     public List<Livreur> findAll() {
         return livreurRepository.findAll();
     }
 
-    public Livreur findById(Long id) {
+    @Override
+    public Livreur findById(String id) {
         return livreurRepository.findById(id).orElse(null);
     }
 
-    public void delete(Long id) {
+    @Override
+    public void delete(String id) {
         livreurRepository.deleteById(id);
     }
 }

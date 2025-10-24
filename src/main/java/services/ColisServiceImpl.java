@@ -1,17 +1,17 @@
 package services;
 
 import entities.Colis;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import repositories.ColisRepository;
 
 import java.util.List;
 
-@Service
 public class ColisServiceImpl implements ColisService {
 
-    @Autowired
     private ColisRepository colisRepository;
+
+    public void setColisRepository(ColisRepository colisRepository) {
+        this.colisRepository = colisRepository;
+    }
 
     @Override
     public void save(Colis colis) {
@@ -24,12 +24,12 @@ public class ColisServiceImpl implements ColisService {
     }
 
     @Override
-    public Colis findById(Long id) {
+    public Colis findById(String id) {
         return colisRepository.findById(id).orElse(null);
     }
 
     @Override
-    public void delete(Long id) {
+    public void delete(String id) {
         colisRepository.deleteById(id);
     }
 
