@@ -8,5 +8,5 @@ public interface ColisService {
     List<Colis> findAll();
     Colis findById(String id);
     void delete(String id);
-    List<Colis> findByLivreurId(Long livreurId);
+    List<Colis> findByLivreurId(String livreurId);
 }

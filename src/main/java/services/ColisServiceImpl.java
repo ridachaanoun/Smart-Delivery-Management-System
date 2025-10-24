@@ -34,7 +34,7 @@ public class ColisServiceImpl implements ColisService {
     }
 
     @Override
-    public List<Colis> findByLivreurId(Long livreurId) {
+    public List<Colis> findByLivreurId(String livreurId) {
         return colisRepository.findByLivreurId(livreurId);
     }
 }
