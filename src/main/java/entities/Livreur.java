@@ -2,6 +2,7 @@ package entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.UuidGenerator;
 
 @Entity
 @Data
@@ -9,8 +10,8 @@ import lombok.Data;
 public class Livreur {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @UuidGenerator
+    private String id;
 
     private String nom;
     private String prenom;
