@@ -1,11 +1,7 @@
 package main;
 
-import entities.Colis;
-import entities.DeliveryStatus;
-import entities.Livreur;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
-import services.ColisService;
 import services.LivreurService;
 
 public class MainApp {
@@ -33,16 +29,16 @@ public class MainApp {
 //        livreurService.findAll().forEach(livreur ->
 //                System.out.println(livreur.getNom() + " " + livreur.getPrenom()));
 ////
-        ColisService colisService = context.getBean(ColisService.class);
+//        ColisService colisService = context.getBean(ColisService.class);
 
-        Colis colis = colisService.findById("ee741ba0-7847-4f82-8b31-f6b1b9660713");
+//        Colis colis = colisService.findById("ee741ba0-7847-4f82-8b31-f6b1b9660713");
 //        colis.setDestinataire("Rida Chaanoun hbj");
 //        colis.setAdresse("Casablanca, Morocco");
 //        colis.setPoids(2.5);
 //        colis.setStatut("En préparation");
-        colis.setLivreur(livreurService.findById("1db41a94-7a18-41ee-9320-55dad9932730")); // existing Livreur
-////
-        colisService.save(colis);
+//        colis.setLivreur(livreurService.findById("1db41a94-7a18-41ee-9320-55dad9932730")); // existing Livreur
+//////
+//        colisService.save(colis);
 ////
 //        colisService.findByLivreurId(1L).forEach(c ->
 //                System.out.println(c.getDestinataire() + " - " + c.getStatut()));
