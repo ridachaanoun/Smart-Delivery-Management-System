@@ -21,7 +21,7 @@ public class Livreur {
     private String telephone;
     private DeliveryStatus status;
 
-    @OneToMany(mappedBy = "livreur", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "livreur", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     private List<Colis> colisList;
 }
 

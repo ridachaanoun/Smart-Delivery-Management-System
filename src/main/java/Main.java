@@ -1,42 +1,37 @@
 import org.apache.catalina.Context;
+import org.apache.catalina.LifecycleException;
 import org.apache.catalina.startup.Tomcat;
 import org.springframework.web.context.WebApplicationContext;
 import org.springframework.web.context.support.XmlWebApplicationContext;
 import org.springframework.web.servlet.DispatcherServlet;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws LifecycleException {
+//        ApplicationContext context = new ClassPathXmlApplicationContext("applicationContext.xml");
         try {
-            // Create embedded Tomcat
             Tomcat tomcat = new Tomcat();
             tomcat.setPort(8080);
-            tomcat.getConnector(); // initialize connector
+            tomcat.getConnector();
+            Context context = tomcat.addContext("",null);
 
-            // Create Tomcat context (root context)
-            Context context = tomcat.addContext("", System.getProperty("java.io.tmpdir"));
+            WebApplicationContext webApplicationContext = createWebApplicationContext();
+            DispatcherServlet dispatcherServlet = new DispatcherServlet(webApplicationContext);
 
-            // Initialize Spring WebApplicationContext
-            WebApplicationContext webCtx = createWebApplicationContext();
+            Tomcat.addServlet(context,"dispatcher",dispatcherServlet).setLoadOnStartup(1);
+            context.addServletMappingDecoded("/","dispatcher");
 
-            // Register DispatcherServlet
-            DispatcherServlet dispatcher = new DispatcherServlet(webCtx);
-            Tomcat.addServlet(context, "dispatcher", dispatcher).setLoadOnStartup(1);
-            context.addServletMappingDecoded("/", "dispatcher");
 
-            // Start server
+
             tomcat.start();
-            System.out.println("✅ Server started at http://localhost:8080/");
             tomcat.getServer().await();
-
-        } catch (Exception e) {
+        }catch (Exception e){
             e.printStackTrace();
         }
     }
-
-    private static WebApplicationContext createWebApplicationContext() {
-        XmlWebApplicationContext appContext = new XmlWebApplicationContext();
-        appContext.setConfigLocation("classpath:config/dispatcher-servlet.xml"); // point to your MVC config
-        appContext.refresh();
-        return appContext;
+    private static WebApplicationContext createWebApplicationContext(){
+        XmlWebApplicationContext context = new XmlWebApplicationContext();
+        context.setConfigLocation("classpath:config/applicationContext.xml");
+        context.refresh();
+        return context;
     }
 }
